@@ -1,14 +1,15 @@
 import traceback
 from flask import current_app
-import time
 from google.cloud import firestore
 
 
-def get_llm_response(prompt, model="gpt-4o"):
-    client = current_app.clients["openai_client"]
-    print(current_app.clients.keys())
+def get_llm_response(prompt, model=None):
+    client = current_app.clients["llm_client"]
+    selected_model = model or current_app.clients.get(
+        "llm_model", "llama-3.3-70b-versatile"
+    )
     completion = client.chat.completions.create(
-        model=model,
+        model=selected_model,
         messages=[
             {"role": "user", "content": prompt},
         ],
