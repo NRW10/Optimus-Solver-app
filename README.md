@@ -27,9 +27,12 @@ Steps:
 - Embed the json into base64 using `base64 -i admin_creds.json -o admin_creds_base64.txt` (change admin_creds.json to your credentials file name)
 
 You’ll need this JSON file to authenticate your Firebase Admin SDK requests.
-1. Edit [the main .env.example](https://github.com/OptiMUS-optimization-modeling/Optimus-Solver-WebApp/blob/main/.env.example) file and add your `OPENAI_API_KEY` and `FIREBASE_CREDENTIALS` from your service account. `FIREBASE_CREDENTIALS` should be the base64 encoding of your firebase json credentials (explained in step 0). 
+1. Edit [the main .env.example](https://github.com/OptiMUS-optimization-modeling/Optimus-Solver-WebApp/blob/main/.env.example) file and add your `GROQ_API_KEY` (recommended) and `FIREBASE_CREDENTIALS` from your service account. `FIREBASE_CREDENTIALS` should be the base64 encoding of your firebase json credentials (explained in step 0). 
 2. Edit [the frontend .env.example](https://github.com/OptiMUS-optimization-modeling/Optimus-Solver-WebApp/blob/main/interface/.env.example) file and add your frontend firebase credentials (You can get one via firebase dashboard > settings > general > add app > web app).
 3. Rename both `.env.example` files to `.env`
+
+
+By default, backend LLM calls use the Groq API-compatible endpoint with the model from `LLM_MODEL` (default: `llama-3.3-70b-versatile`). You can still set `OPENAI_API_KEY` as a fallback provider.
 4. Open new terminals (so .env files take effect), create a new virtual environment, and run `pip install -r requirements.txt` to install the requirements.
 5. Start the flask backend using `flask run`.
 6. Install and start the react frontend:

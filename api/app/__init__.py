@@ -52,6 +52,8 @@ def create_app():
         SESSION_COOKIE_SAMESITE="None",
         API_URL=app.config["API_URL"],
         OPENAI_API_KEY=app.config["OPENAI_API_KEY"],
+        GROQ_API_KEY=app.config["GROQ_API_KEY"],
+        LLM_MODEL=app.config["LLM_MODEL"],
         ANTHROPIC_API_KEY=app.config["ANTHROPIC_API_KEY"],
     )
 
